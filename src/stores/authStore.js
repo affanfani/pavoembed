@@ -20,6 +20,10 @@ export const useAuthStore = defineStore("auth", {
       email: "",
       agencyUID: "",
     },
+
+    // application id and token detail for embedded views
+    applicationUID: null,
+    accessToken: null
   }),
 
   actions: {
@@ -98,6 +102,11 @@ export const useAuthStore = defineStore("auth", {
       this.user = sessionData.user;
     },
 
+    async setApplicationUIDAndToken(event) {
+      this.applicationUID = event.data.application_uid
+      this.accessToken = event.data.access_token
+    },
+
     // Signout User
     signOutUser() {
       const sessionStore = useSessionStore();
@@ -132,6 +141,12 @@ export const useAuthStore = defineStore("auth", {
     getAuthIsLoading(state) {
       return state.authIsLoading;
     },
+    getApplicationUID(state) {
+      return state.applicationUID
+    },
+    getAccessToken(state){
+      return state.accessToken
+    }
   },
 
   // persist: {

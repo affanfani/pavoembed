@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 import { useAuthStore } from "@/stores/authStore";
 import googleIcon from "@/assets/img/google_icon.png";
 import { Form, Field, ErrorMessage } from "vee-validate";
@@ -30,6 +30,11 @@ const onSubmit = (loginValues) => {
   signinBtnText.value = "Sending..";
   authStore.sendMagicLink(loginValues.email.toLowerCase());
 };
+
+onMounted(() => {
+  window.addEventListener('message', authStore.setApplicationUIDAndToken)
+})
+
 </script>
 
 <template>
