@@ -10,7 +10,7 @@
 
 1. Clone the repo
    ```sh
-   git clone https://github.com/PavoInsuranceSolutions/portal.git
+   git clone https://github.com/PavoInsuranceSolutions/embed.git
    ```
 2. Install NPM packages
    ```sh
