@@ -148,23 +148,34 @@ export const useApplicationStore = defineStore("application", {
     // GET Application
     async getApplication(applicationUID) {
       // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
+
+      // Fetch below token from iframe instead
+
+      const accessToken = import.meta.env.VITE_PAVO_ACCESS_TOKEN;
 
       await axios
         .get(
           import.meta.env.VITE_PAVO_API_URL +
-            "/api/v1/applications/" +
+            "/api/v1/application/" +
             applicationUID,
           {
             headers: {
-              Authorization: "Bearer " + authToken,
+              Authorization: "Bearer " + accessToken,
             },
           }
         )
         .then((res) => {
           if (res.status === 200) {
-            this.applicationDetailsData = res.data;
+
+            let applicationData = res.data
+
+            applicationData.insured.address = applicationData.insured.addresses.business
+
+            for (let [i, policy] of applicationData.policies.entries()) {
+              applicationData.policies[i].lobUID = policy.lob
+            }
+
+            this.applicationDetailsData = applicationData;
           }
         })
         .catch((e) => {
