@@ -1,6 +1,7 @@
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/stores/authStore";
 import { useToastStore } from "@/stores/toastStore";
+import {useTokenStore} from "@/stores/tokenStore.js";
 import axios from "axios";
 
 export const useApplicationStore = defineStore("application", {
@@ -151,7 +152,9 @@ export const useApplicationStore = defineStore("application", {
 
       // Fetch below token from iframe instead
 
-      const accessToken = import.meta.env.VITE_PAVO_ACCESS_TOKEN;
+      const tokenStore = useTokenStore();
+
+      const accessToken = tokenStore.getAccessToken
 
       await axios
         .get(
