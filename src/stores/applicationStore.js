@@ -169,12 +169,58 @@ export const useApplicationStore = defineStore("application", {
 
             let applicationData = res.data
 
-            applicationData.insured.address = applicationData.insured.addresses.business
-
-            for (let [i, policy] of applicationData.policies.entries()) {
-              applicationData.policies[i].lobUID = policy.lob
+            if(applicationData.hasOwnProperty("insured")) {
+              applicationData.insured.address = applicationData.insured.addresses.business
+              delete applicationData.insured.addresses
             }
 
+            else {
+              // get accepted quote
+            }
+
+            applicationData.policies.forEach(
+                (policy) => {
+                  policy.lobUID = policy.lob;
+                  delete policy.lob
+
+                  let carrier = policy.carrier
+                  policy.carrierUID = carrier.uid
+                  delete policy.carrier
+
+                  if (policy.hasOwnProperty("intermediaries") && policy.intermediaries.length > 0) {
+                    policy["intermediaryUID"] = policy.intermediaries[0]["uid"]
+                  }
+
+                  let fees = {
+                    "policyFee": 0,
+                    "taxStampFee": 0,
+                    "brokerFee": 0
+                  }
+
+                  if(policy.fees.hasOwnProperty("policyFee")) {
+                    fees.policyFee = policy.fees.policyFee.amount
+                  }
+                  if(policy.fees.hasOwnProperty("taxStampFee")) {
+                    fees.taxStampFee =  policy.fees.brokerFee.amount
+                  }
+                  if(policy.fees.hasOwnProperty("brokerFee")) {
+                    fees.taxStampFee =  policy.fees.brokerFee.amount
+                  }
+                  policy.fees = fees
+                }
+            )
+
+            const providerShortNames = ["capital", "agile", "stetson"]
+
+            applicationData.quotes.forEach(
+                (quote) => {
+                  if (providerShortNames.includes(quote.providerShortName)) {
+                    if (quote.hasOwnProperty("agreements") && quote.agreements.hasOwnProperty("unsigned")) {
+                      quote.pfa = quote.agreements.unsigned.url
+                    }
+                  }
+                }
+            )
             this.applicationDetailsData = applicationData;
           }
         })
