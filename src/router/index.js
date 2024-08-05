@@ -2,106 +2,37 @@ import { createRouter, createWebHistory } from "vue-router";
 import { useAuthStore } from "@/stores/authStore";
 import { useSessionStore } from "@/stores/sessionStore";
 
-// Open Views
-import LoginView from "@/views/Login.vue";
-import PendingView from "@/views/Pending/index.vue";
-import AgencyCreateView from "@/views/Pending/AgencyCreate.vue";
-
-// // Dashboard view
-// import DashboardView from "@/views/Portal/Dashboard.vue";
-
-// Payments view
-import PaymentsView from "@/views/Portal/Payments.vue";
-
 // Applications views
-import ApplicationsView from "@/views/Portal/Applications/index.vue";
-import ApplicationCreateView from "@/views/Portal/Applications/Create.vue";
 import ApplicationDetailsView from "@/views/Portal/Applications/Details.vue";
 import ApplicationEditView from "@/views/Portal/Applications/Edit.vue";
 
 // Endorsements views
 import EndorsementCreateView from "@/views/Portal/Endorsements/Create.vue";
 
-// Users views
-import UsersView from "@/views/Portal/Users/index.vue";
-
 // laoders
 import MainLoading from "@/components/Loaders/MainLoading.vue";
-import Payments from "../views/Portal/Payments.vue";
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
-    {
-      path: "/",
-      name: "home",
-      component: ApplicationsView,
-    },
-    {
-      path: "/login",
-      name: "login",
-      component: LoginView,
-    },
-    {
-      path: "/login/partner/:partner",
-      name: "loginPartner",
-      component: LoginView,
-    },
-    {
-      path: "/pending",
-      name: "pending",
-      component: PendingView,
-    },
-    {
-      path: "/pending/new-agency",
-      name: "agencycreate",
-      component: AgencyCreateView,
-    },
-
-    // Dashboard view
-    // {
-    //   path: "/portal/dashboard",
-    //   name: "dashboard",
-    //   component: DashboardView,
-    // },
 
     // Applications views
-    {
-      path: "/portal/applications/",
-      name: "applicationsall",
-      component: ApplicationsView,
-    },
     {
       path: "/application/:uid",
       name: "applicationdetails",
       component: ApplicationDetailsView,
     },
     {
-      path: "/portal/applications/edit/:uid",
+      path: "/application/edit/:uid",
       name: "applicationedit",
       component: ApplicationEditView,
     },
 
     // Endorsements views
     {
-      path: "/portal/applications/endorsement/create/:uid",
+      path: "/application/endorsement/create/:uid",
       name: "endorsementcreate",
       component: EndorsementCreateView,
-    },
-
-    // Payments
-    {
-      path: "/payments/:uid",
-      name: "payments",
-      component: PaymentsView,
-    },
-
-    // Users views
-    {
-      path: "/portal/users/",
-      name: "usersall",
-      component: UsersView,
-      meta: { requiresAdmin: true },
     },
     {
       // Catch Magic Link Auth redirect
@@ -110,8 +41,6 @@ const router = createRouter({
       component: MainLoading,
     },
 
-    // Unrecognized path automatically redirect to Applications
-    { path: "/:pathMatch(.*)*", component: ApplicationsView },
   ],
 });
 
