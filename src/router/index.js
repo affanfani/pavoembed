@@ -1,6 +1,5 @@
 import { createRouter, createWebHistory } from "vue-router";
 import { useAuthStore } from "@/stores/authStore";
-import { useSessionStore } from "@/stores/sessionStore";
 
 // Applications views
 import ApplicationDetailsView from "@/views/Portal/Applications/Details.vue";
@@ -46,21 +45,6 @@ const router = createRouter({
 
 router.beforeEach(async (to) => {
   const authStore = useAuthStore();
-  const sessionStore = useSessionStore();
-
-  // check for Token
-  if (to.name === "authMagicLink") {
-    authStore.$reset();
-    sessionStore.$reset();
-    sessionStore.getSessionToken(to.query.token, to.query.stytch_token_type);
-  }
-
-  // Check user auth data
-  if (sessionStore.authToken && authStore.authToken === null) {
-    authStore.authIsLoading = true;
-    await authStore.checkSessionAuth();
-    authStore.authIsLoading = false;
-  }
 
   // Open routes
   var openRoutes = ["login", "authMagicLink", "loginPartner", "payments", "applicationdetails"];

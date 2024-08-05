@@ -1,6 +1,4 @@
 import { defineStore } from "pinia";
-import { useSessionStore } from "@/stores/sessionStore";
-import router from "@/router";
 import axios from "axios";
 
 export const useAuthStore = defineStore("auth", {
@@ -59,31 +57,6 @@ export const useAuthStore = defineStore("auth", {
     // startSessionFrom Magic Link
     async magicLinkAuth() {},
 
-    // checkSession Auth Data
-    async checkSessionAuth() {
-      // get session Token if null
-      if (!this.authToken) {
-        const sessionStore = useSessionStore();
-        this.authToken = sessionStore.getAuthToken;
-      }
-      await axios
-        // Post to API to check session auth data
-        .post(import.meta.env.VITE_PAVO_API_URL + "/api/v1/session/check", "", {
-          headers: {
-            Authorization: "Bearer " + this.authToken,
-          },
-        })
-        .then((res) => {
-          if (res.status === 200) {
-            this.buildAuth(res.data);
-          }
-        })
-        .catch((e) => {
-          console.log(e);
-          this.signOutUser();
-        });
-      return;
-    },
 
     // Stytch GoogleSSO login
     async loginGoogleSSO() {
@@ -107,13 +80,6 @@ export const useAuthStore = defineStore("auth", {
       this.accessToken = event.data.access_token
     },
 
-    // Signout User
-    signOutUser() {
-      const sessionStore = useSessionStore();
-      sessionStore.$reset();
-      this.$reset();
-      router.push({ name: "login" });
-    },
   },
 
   getters: {
