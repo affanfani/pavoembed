@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 
-export const useTokenStore = defineStore("auth", {
+export const useTokenStore = defineStore("token", {
   state: () => ({
     applicationUID: null,
     accessToken: null
