@@ -17,6 +17,12 @@ const router = createRouter({
 
     // Applications views
     {
+      path: "/",
+      name: "embedview",
+      component: ApplicationDetailsView,
+    },
+
+    {
       path: "/application/:uid",
       name: "applicationdetails",
       component: ApplicationDetailsView,
@@ -47,7 +53,7 @@ router.beforeEach(async (to) => {
   const authStore = useAuthStore();
 
   // Open routes
-  var openRoutes = ["login", "authMagicLink", "loginPartner", "payments", "applicationdetails"];
+  var openRoutes = ["login", "authMagicLink", "loginPartner", "payments", "applicationdetails", "embedview"];
   var waitingRoutes = ["pending", "agencycreate"];
 
   // check if has referral "partner" and store it

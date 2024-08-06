@@ -19,6 +19,7 @@ const tokenStore = useTokenStore();
 
 const handleApplicationUIDAndToken = (event) => {
       tokenStore.setApplicationUIDAndToken(event.data.application_uid, event.data.access_token)
+      applicationStore.getApplication(tokenStore.getApplicationUID)
 }
 
 
@@ -26,16 +27,17 @@ onBeforeMount(async () => {
   // reset the application details
   applicationStore.resetApplicationDetailsData();
 
-  // use route and env variable for debug
-
-  tokenStore.setApplicationUIDAndToken(route.params.uid, import.meta.env.VITE_PAVO_ACCESS_TOKEN)
-
   // replace the two from the iframe on postMessage event
 
   window.addEventListener('message', handleApplicationUIDAndToken)
 
-  // get uid from param and load application data
-  applicationStore.getApplication(route.params.uid);
+  // get uid from param and load application data when present
+
+  if (route.params.hasOwnProperty('uid')) {
+    tokenStore.setApplicationUIDAndToken(route.params.uid, import.meta.env.VITE_PAVO_ACCESS_TOKEN)
+    applicationStore.getApplication(route.params.uid);
+  }
+
 });
 </script>
 
