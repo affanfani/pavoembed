@@ -1,7 +1,7 @@
 <script setup>
 import ApplicationDetails from "@/components/Applications/ApplicationDetails.vue";
 import AllEndorsements from "@/components/Endorsements/AllEndorsements.vue";
-import LoadingApplication from "@/components/Loaders/UpdateLoading.vue";
+import MainLoading from "@/components/Loaders/MainLoading.vue";
 import { useApplicationStore } from "@/stores/applicationStore";
 import { computed, onBeforeMount } from "vue";
 import { useRoute } from "vue-router";
@@ -40,7 +40,7 @@ onBeforeMount(async () => {
 </script>
 
 <template>
-  <LoadingApplication v-if="isLoading" />
+  <MainLoading v-if="isLoading" />
   <div class="container" v-else>
     <div class="row">
       <div class="col">
