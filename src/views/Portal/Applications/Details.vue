@@ -1,8 +1,9 @@
 <script setup>
 import ApplicationDetails from "@/components/Applications/ApplicationDetails.vue";
 import AllEndorsements from "@/components/Endorsements/AllEndorsements.vue";
+import LoadingApplication from "@/components/Loaders/UpdateLoading.vue";
 import { useApplicationStore } from "@/stores/applicationStore";
-import { onBeforeMount } from "vue";
+import { computed, onBeforeMount } from "vue";
 import { useRoute } from "vue-router";
 import {useTokenStore} from "@/stores/tokenStore.js";
 
@@ -11,6 +12,8 @@ const applicationStore = useApplicationStore();
 
 // load route data
 const route = useRoute();
+
+const isLoading = computed(() => applicationStore.getIsLoadingApplication);
 
 const tokenStore = useTokenStore();
 
@@ -37,7 +40,8 @@ onBeforeMount(async () => {
 </script>
 
 <template>
-  <div class="container">
+  <LoadingApplication v-if="isLoading" />
+  <div class="container" v-else>
     <div class="row">
       <div class="col">
         <ApplicationDetails />

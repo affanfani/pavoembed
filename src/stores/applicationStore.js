@@ -38,6 +38,8 @@ export const useApplicationStore = defineStore("application", {
 
       const accessToken = tokenStore.getAccessToken
 
+      this.isLoadingApplication = true;
+
       await axios
         .get(
           import.meta.env.VITE_PAVO_API_URL +
@@ -112,6 +114,7 @@ export const useApplicationStore = defineStore("application", {
         .catch((e) => {
           this.checkSessionAndErrors(e);
         });
+      this.isLoadingApplication = false;
       return;
     },
 
