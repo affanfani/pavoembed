@@ -18,8 +18,10 @@ const isLoading = computed(() => applicationStore.getIsLoadingApplication);
 const tokenStore = useTokenStore();
 
 const handleApplicationUIDAndToken = (event) => {
-      tokenStore.setApplicationUIDAndToken(event.data.application_uid, event.data.access_token)
-      applicationStore.getApplication(tokenStore.getApplicationUID)
+  if (event.data.hasOwnProperty('application_uid') && event.data.hasOwnProperty('access_token')) {
+    tokenStore.setApplicationUIDAndToken(event.data.application_uid, event.data.access_token)
+    applicationStore.getApplication(tokenStore.getApplicationUID)
+  }
 }
 
 
