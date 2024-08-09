@@ -56,13 +56,24 @@ export const useApplicationStore = defineStore("application", {
 
             let applicationData = res.data
 
-            if(applicationData.hasOwnProperty("insured")) {
+            if(applicationData.hasOwnProperty("insured") && applicationData.insured !== undefined) {
               applicationData.insured.address = applicationData.insured.addresses.business
               delete applicationData.insured.addresses
-            }
+            } else {
 
-            else {
-              // get accepted quote
+              let acceptedQuote = null
+
+              for (let quote of applicationData.quotes) {
+                if (quote.accepted) {
+                  acceptedQuote = quote
+                  // fetch insured and broker signatures for current status
+                  break
+                }
+              }
+
+              if (acceptedQuote === null) {
+                applicationData.status = "created"
+              }
             }
 
             applicationData.policies.forEach(
@@ -105,6 +116,8 @@ export const useApplicationStore = defineStore("application", {
                     if (quote.hasOwnProperty("agreements") && quote.agreements.hasOwnProperty("unsigned")) {
                       quote.pfa = quote.agreements.unsigned.url
                     }
+                    delete quote.agreements
+                    delete quote.policies
                   }
                 }
             )
