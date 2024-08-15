@@ -20,3 +20,12 @@
    ```sh
    npm run dev
    ```
+
+### Usage
+
+
+1. Provide `applicationId` and `authToken` as URL query parameters
+e.g. 
+```
+   https://{embed-url}/?applicationId=<applicationId>&authToken=<authentication-token>
+```

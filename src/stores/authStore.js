@@ -18,11 +18,14 @@ export const useAuthStore = defineStore("auth", {
     user: {
       name: "",
       email: "",
-      agencyUID: "",
+      agencyUid: "",
     },
   }),
 
   actions: {
+    setAuthToken(authToken) {
+      this.authToken = authToken;
+    },
     // send Magic Link
     async sendMagicLink(userEmail) {
       // check if it has referral

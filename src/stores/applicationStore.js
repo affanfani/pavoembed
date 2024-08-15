@@ -11,7 +11,7 @@ export const useApplicationStore = defineStore("application", {
     applicationDetailsData: null,
 
     applicationSchema: {
-      agencyUID: "",
+      agencyUid: "",
       brokerSignatureEmail: "",
       type: "Commercial",
       insured: {},
@@ -26,131 +26,10 @@ export const useApplicationStore = defineStore("application", {
   }),
 
   actions: {
-    ////////////////////////////////////////
-    // Get All Applications
-    ////////////////////////////////////////
-    async getApplications(offset = 0) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-      const authAgencyUUID = authStore.getAuthUser.agencyUID;
-
-      // Call endpoint to get all applications
-      await axios
-        .get(import.meta.env.VITE_PAVO_API_URL + "/api/v1/applications", {
-          params: {
-            agency_uid: authAgencyUUID,
-            offset: offset,
-          },
-          headers: {
-            Authorization: "Bearer " + authToken,
-          },
-        })
-        .then((res) => {
-          if (res.status === 200) {
-            // if offset is 0, then replace the data
-            if (offset > 0) {
-              this.allApplicationsData = this.allApplicationsData.concat(
-                res.data.applications
-              );
-            } else {
-              this.allApplicationsData = res.data.applications;
-            }
-          }
-        })
-        .catch((e) => {
-          this.checkSessionAndErrors(e);
-        });
-      return;
-    },
-
-    ////////////////////////////////////////
-    // Get Filtered Applications
-    ////////////////////////////////////////
-    async getFilteredApplications(
-      offset = 0,
-      filters = {},
-      limit = 10000,
-      count = false
-    ) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-      const authAgencyUUID = authStore.getAuthUser.agencyUID;
-
-      // Call endpoint to get all applications
-      await axios
-        .get(import.meta.env.VITE_PAVO_API_URL + "/api/v1/applications", {
-          params: {
-            agency_uid: authAgencyUUID,
-            offset: offset,
-            search: filters.search ? filters.search : "",
-            status: filters.status ? filters.status : "",
-            provider: filters.provider ? filters.provider : "",
-            limit: limit,
-            count: count,
-          },
-          headers: {
-            Authorization: "Bearer " + authToken,
-          },
-        })
-        .then((res) => {
-          if (res.status === 200) {
-            this.allApplicationsSearch = res.data.applications;
-          }
-        })
-        .catch((e) => {
-          this.checkSessionAndErrors(e);
-        });
-      return;
-    },
-
-    // Creates Application
-    async createApplication(brokerSignatureEmail) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-      this.applicationSchema.agencyUID = authStore.getAuthUser.agencyUID;
-      this.applicationSchema.brokerSignatureEmail = brokerSignatureEmail;
-
-      // Start the loader
-      this.isLoadingApplication = true;
-
-      // Call endpoint applications and create new application
-      await axios
-        .post(
-          import.meta.env.VITE_PAVO_API_URL + "/api/v1/applications",
-          this.applicationSchema,
-          {
-            headers: {
-              Authorization: "Bearer " + authToken,
-            },
-          }
-        )
-        .then((res) => {
-          if (res.status === 200) {
-            this.applicationDetailsData = res.data;
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
-              "Application Created",
-              "Your application has been created successfully!"
-            );
-          }
-        })
-        .catch((e) => {
-          this.checkSessionAndErrors(e);
-        });
-      // Stop the loader
-      this.isLoadingApplication = false;
-      return;
-    },
 
     // GET Application
-    async getApplication(applicationUID) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-
+    async getApplication(applicationUID, authToken) {
+      this.isLoadingApplication = true;
       await axios
         .get(
           import.meta.env.VITE_PAVO_API_URL +
@@ -166,9 +45,17 @@ export const useApplicationStore = defineStore("application", {
           if (res.status === 200) {
             this.applicationDetailsData = res.data;
           }
+          this.isLoadingApplication = false;
         })
         .catch((e) => {
+          console.log("Error", e);
+          const toastStore = useToastStore();
+          toastStore.showToastNotification(
+            "Error",
+            e.response.data.detail
+          );
           this.checkSessionAndErrors(e);
+          this.isLoadingApplication = false;
         });
       return;
     },
@@ -178,7 +65,7 @@ export const useApplicationStore = defineStore("application", {
       // get Auth Variables
       const authStore = useAuthStore();
       const authToken = authStore.getAuthToken;
-      this.applicationSchema.agencyUID = authStore.getAuthUser.agencyUID;
+      this.applicationSchema.agencyUid = authStore.getAuthUser.agencyUid;
       this.applicationSchema.brokerSignatureEmail = brokerSignatureEmail;
 
       // Start the loader
@@ -252,7 +139,7 @@ export const useApplicationStore = defineStore("application", {
     },
 
     // Accept Quote
-    async acceptQuote(quoteUID) {
+    async acceptQuote(applicationUid, quoteUID) {
       // get Auth Variables
       const authStore = useAuthStore();
       const authToken = authStore.getAuthToken;
@@ -261,7 +148,7 @@ export const useApplicationStore = defineStore("application", {
       await axios
         .post(
           import.meta.env.VITE_PAVO_API_URL +
-            "/api/v1/applications/quote/" +
+            "/api/v1/applications/"+applicationUid+"/quote/" +
             quoteUID +
             "/accept",
           {},
@@ -291,7 +178,7 @@ export const useApplicationStore = defineStore("application", {
       // get Auth Variables
       const authStore = useAuthStore();
       const authToken = authStore.getAuthToken;
-      this.endorsementSchema.agencyUID = authStore.getAuthUser.agencyUID;
+      this.endorsementSchema.agencyUid = authStore.getAuthUser.agencyUid;
       this.endorsementSchema.uid = appUID;
       this.endorsementSchema.policies = formData;
 
@@ -339,7 +226,7 @@ export const useApplicationStore = defineStore("application", {
     // Buids the application data
     async buildSubmitData() {
       this.applicationSchema = {
-        agencyUID: this.applicationDetailsData.agencyUID,
+        agencyUid: this.applicationDetailsData.agencyUid,
         brokerSignatureEmail: this.applicationDetailsData.brokerSignatureEmail,
         type: "Commercial",
         insured: this.applicationDetailsData.insured,
@@ -356,7 +243,7 @@ export const useApplicationStore = defineStore("application", {
     // Reset the application schema
     async resetApplicationSchema() {
       this.applicationSchema = {
-        agencyUID: "",
+        agencyUid: "",
         brokerSignatureEmail: "",
         type: "Commercial",
         insured: {},
@@ -381,8 +268,6 @@ export const useApplicationStore = defineStore("application", {
           "Session Expired",
           "Your session has expired. Please sign in again."
         );
-        const authStore = useAuthStore();
-        authStore.signOutUser();
       }
       console.log(e);
     },
