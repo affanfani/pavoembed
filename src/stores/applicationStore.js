@@ -32,8 +32,8 @@ export const useApplicationStore = defineStore("application", {
       this.isLoadingApplication = true;
       await axios
         .get(
-          import.meta.env.VITE_PAVO_API_URL +
-            "/api/v1/applications/" +
+          import.meta.env.VITE_PAVO_PHOENIX_URL +
+            "/api/v1/embed/applications/" +
             applicationUID,
           {
             headers: {
