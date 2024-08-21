@@ -60,47 +60,6 @@ export const useApplicationStore = defineStore("application", {
       return;
     },
 
-    // Update Application
-    async updateApplication(brokerSignatureEmail) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-      this.applicationSchema.agencyUid = authStore.getAuthUser.agencyUid;
-      this.applicationSchema.brokerSignatureEmail = brokerSignatureEmail;
-
-      // Start the loader
-      this.isLoadingApplication = true;
-
-      await axios
-        .put(
-          import.meta.env.VITE_PAVO_API_URL +
-            "/api/v1/applications/" +
-            this.applicationSchema.uid,
-          this.applicationSchema,
-          {
-            headers: {
-              Authorization: "Bearer " + authToken,
-            },
-          }
-        )
-        .then((res) => {
-          if (res.status === 200) {
-            this.applicationDetailsData = res.data;
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
-              "Application Updated",
-              "Your application has been updated successfully!"
-            );
-          }
-        })
-        .catch((e) => {
-          this.checkSessionAndErrors(e);
-        });
-      // Stop the loader
-      this.isLoadingApplication = false;
-      return;
-    },
-
     // Send Quotes to Insured
     async sendQuotes(applicationUID, email) {
       // get Auth Variables
@@ -170,46 +129,6 @@ export const useApplicationStore = defineStore("application", {
         .catch((e) => {
           this.checkSessionAndErrors(e);
         });
-      return;
-    },
-
-    // create endorsement
-    async createEndorsement(formData, appUID) {
-      // get Auth Variables
-      const authStore = useAuthStore();
-      const authToken = authStore.getAuthToken;
-      this.endorsementSchema.agencyUid = authStore.getAuthUser.agencyUid;
-      this.endorsementSchema.uid = appUID;
-      this.endorsementSchema.policies = formData;
-
-      // Start the loader
-      this.isLoadingApplication = true;
-
-      // Call endpoint applications and create new application
-      await axios
-        .post(
-          import.meta.env.VITE_PAVO_API_URL + "/api/v1/applications",
-          this.endorsementSchema,
-          {
-            headers: {
-              Authorization: "Bearer " + authToken,
-            },
-          }
-        )
-        .then((res) => {
-          if (res.status === 200) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
-              "Endorsement Created",
-              "Your endorsement(s) has been created successfully!"
-            );
-          }
-        })
-        .catch((e) => {
-          this.checkSessionAndErrors(e);
-        });
-      // Stop the loader
-      this.isLoadingApplication = false;
       return;
     },
 

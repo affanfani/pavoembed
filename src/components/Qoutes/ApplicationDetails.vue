@@ -167,36 +167,52 @@ watch(applicationData, (newValue) => {
 
   <!-- Public URL link to Payment Application -->
   <div v-if="applicationData && applicationData.status === 'quoteAccepted'">
-    <div class="card my-4 cardPavo boxShadow">
-      <h5 class="card-header">
-        <div class="float-start">Next Steps</div>
-      </h5>
-      <div class="card-body">
-        <div class="col-lg-12 d-flex">
-          <div class="card my-2 flex-fill">
-            <div class="card-body">
-              <p>
-                Click one of the links below so the insured may complete the
-                finance agreement and down payment.
-              </p>
-              <button type="button" class="btn btn-primary" @click="handleEmailFinanceAgreement">
-                <i class="bi bi-send-check-fill"></i> {{ sendEmailText }}
-              </button>
+    <div class="my-4">
+      <div class="col-lg-12 d-flex">
+        <div class="p-2 my-2 flex-fill">
+          <div class="card-body">
+            <p>
+              Click one of the links below so the insured may complete the
+              finance agreement and down payment.
+            </p>
+            <button type="button" class="btn btn-primary" @click="handleEmailFinanceAgreement">
+              <i class="bi bi-send-check-fill"></i> {{ sendEmailText }}
+            </button>
 
-              <button type="button" class="btn btn-light ms-5" @click="handleCopyToClipboard">
-                <i class="bi bi-link-45deg"></i> {{ copyLinktext }}
-              </button>
-            </div>
+            <button type="button" class="btn btn-light ms-5" @click="handleCopyToClipboard">
+              <i class="bi bi-link-45deg"></i> {{ copyLinktext }}
+            </button>
           </div>
         </div>
-        <h5 class="bg-pavogreen p-5 my-4">
-          Your electronic signature has been received. Once the borrower has
-          accepted and the down payment has been processed, the finance
-          company will fund the loan and the status will be changed to active.
-          If you need to edit or alter this quote, please contact
-          hello@pavoinsure.com.
-        </h5>
       </div>
+      <h5 class="bg-pavogreen p-5 my-4">
+        Your electronic signature has been received. Once the borrower has
+        accepted and the down payment has been processed, the finance
+        company will fund the loan and the status will be changed to active.
+        If you need to edit or alter this quote, please contact
+        hello@pavoinsure.com.
+      </h5>
+
+    </div>
+  </div>
+
+  <div v-if="applicationData && applicationData.status === 'pendingApproval'">
+    <div class="my-4">
+      <h5 class="bg-pavogreen p-5 my-4">
+        Hi, all signatures and down payment have been received. The PFA has been sent to the finance company and is
+        currently waiting to get activated.
+        If you need to edit or alter this quote, please contact
+        <a class="color-white" target="_blank" href="mailto:hello@pavoinsure.com">
+          hello@pavoinsure.com
+        </a>.
+      </h5>
+
+    </div>
+  </div>
+
+  <!-- warning -->
+  <div v-if="showWarning" class="row px-3 my-4">
+    <div class="alert alert-danger col-lg-12 text-center" role="alert" v-html="warningText[applicationData.status]">
     </div>
   </div>
 </template>
@@ -206,5 +222,13 @@ table thead th {
   font-size: 13px;
   font-weight: 500;
   color: #006269 !important;
+}
+
+.color-white {
+  color: white;
+}
+
+.color-white:hover {
+  color: blue;
 }
 </style>

@@ -180,14 +180,8 @@ const handleSendQuotes = async (formData) => {
 </script>
 
 <template>
-  <div class="card my-4 cardPavo boxShadow">
-    <h5 class="card-header">
-      <div class="float-start">Quotes</div>
-      <div class="float-end main-text mt-2">
-        <i>All Quotes are subject to review</i>
-      </div>
-    </h5>
-    <div class="card-body">
+  <div class="my-4">
+
       <!-- Display Signatures -->
       <div v-if="signatureRequest" class="p-3">
         <p>
@@ -353,7 +347,7 @@ const handleSendQuotes = async (formData) => {
           </a>
         </div>
       </div>
-    </div>
+
   </div>
 </template>
 

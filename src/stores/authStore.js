@@ -26,34 +26,6 @@ export const useAuthStore = defineStore("auth", {
     setAuthToken(authToken) {
       this.authToken = authToken;
     },
-    // send Magic Link
-    async sendMagicLink(userEmail) {
-      // check if it has referral
-      let referral = "";
-      referral = sessionStorage.getItem("referral");
-
-      await axios
-        .post(import.meta.env.VITE_PAVO_API_URL + "/api/v1/auth/login", {
-          email: userEmail,
-          referral: referral,
-        })
-        .then((res) => {
-          if (res.status === 200) {
-            this.emailLogin = userEmail;
-            this.magicLinkSent = true;
-          }
-        })
-        .catch((e) => {
-          console.log(e);
-        });
-      return true;
-    },
-
-    // Resend Magic Link
-    async resendMagicLink() {
-      const sendMagicLink = await this.sendMagicLink(this.emailLogin);
-      return sendMagicLink ? true : false;
-    },
 
     // startSessionFrom Magic Link
     async magicLinkAuth() {},
@@ -82,16 +54,6 @@ export const useAuthStore = defineStore("auth", {
           this.signOutUser();
         });
       return;
-    },
-
-    // Stytch GoogleSSO login
-    async loginGoogleSSO() {
-      window.location.href =
-        import.meta.env.VITE_STYTCH_GOOGLE_SSO +
-        "&login_redirect_url=" +
-        import.meta.env.VITE_STYTCH_GOOGLE_SSO_REDIRECT +
-        "&signup_redirect_url=" +
-        import.meta.env.VITE_STYTCH_GOOGLE_SSO_REDIRECT;
     },
 
     async buildAuth(sessionData) {
