@@ -49,8 +49,8 @@ export const useUserStore = defineStore("user", {
           if (e.response && e.response.status && e.response.status === 401) {
             const alertStore = useAlertStore();
             alertStore.showAlertNotification(
-              "Session Expired",
-              "Your session has expired. Please sign in again."
+              "",
+              `Hi, Your case requires a closer look to get you the world's best premium financing solution. The PAVO team is ready to assist, so contact us at <a href='mailto:hello@pavoinsure.com'>hello@pavoinsure.com</a>`
             );
             authStore.signOutUser();
           }
@@ -96,8 +96,8 @@ export const useUserStore = defineStore("user", {
           if (e.response && e.response.status && e.response.status === 401) {
             const alertStore = useAlertStore();
             alertStore.showAlertNotification(
-              "Session Expired",
-              "Your session has expired. Please sign in again."
+              "",
+              `Hi, Your case requires a closer look to get you the world's best premium financing solution. The PAVO team is ready to assist, so contact us at <a href='mailto:hello@pavoinsure.com'>hello@pavoinsure.com</a>`
             );
             authStore.signOutUser();
           }
@@ -144,8 +144,8 @@ export const useUserStore = defineStore("user", {
           if (e.response && e.response.status && e.response.status === 401) {
             const alertStore = useAlertStore();
             alertStore.showAlertNotification(
-              "Session Expired",
-              "Your session has expired. Please sign in again."
+              "",
+              `Hi, Your case requires a closer look to get you the world's best premium financing solution. The PAVO team is ready to assist, so contact us at <a href='mailto:hello@pavoinsure.com'>hello@pavoinsure.com</a>`
             );
             authStore.signOutUser();
           }

@@ -37,8 +37,8 @@ watch(idle, (idleValue) => {
   if (idleValue && authToken.value !== null) {
     // Show session timeout alert
     alertStore.showAlertNotification(
-      "Session Expired",
-      "Your session has expired. Please sign in again."
+      "",
+      `Hi, Your case requires a closer look to get you the world's best premium financing solution. The PAVO team is ready to assist, so contact us at <a href='mailto:hello@pavoinsure.com'>hello@pavoinsure.com</a>`
     );
     // Sign out user
     authStore.signOutUser();

@@ -28,7 +28,7 @@ watch(alertStore.alertNotifications, () => {
       <div class="col">
         <div v-if="latestNotification" :class="`my-4 p-3 border-#ffe281 rounded-md alert alert-${latestNotification.severity}`">
           <strong>{{ latestNotification.header }}</strong>
-          <p>{{ latestNotification.body }}</p>
+          <p v-html="latestNotification.body"></p>
         </div>
       </div>
     </div>
