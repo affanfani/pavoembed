@@ -3,7 +3,7 @@ import { computed, ref, reactive, watch } from "vue";
 import { Form, Field, ErrorMessage } from "vee-validate";
 import { formatCurrency } from "@/utils/format";
 import { useApplicationStore } from "@/stores/applicationStore";
-import { useToastStore } from "@/stores/toastStore";
+import { useAlertStore } from "@/stores/alertStore";
 import { useAuthStore } from "@/stores/authStore";
 import { useFileUploadStore } from "@/stores/fileUploadStore";
 import SignaturesForm from "@/components/Signatures/SignaturesForm.vue";
@@ -15,7 +15,7 @@ import * as yup from "yup";
 // Loading Stores
 const applicationStore = useApplicationStore();
 const fileUpload = useFileUploadStore();
-const toastStore = useToastStore();
+const alertStore = useAlertStore();
 const authStore = useAuthStore();
 
 // get user signature
@@ -132,7 +132,7 @@ const handleSignQuote = async () => {
 
     // If Signature File is null, show error
     if (signFileName === null || signUploaded === null) {
-      toastStore.showToastNotification(
+      alertStore.showAlertNotification(
         "Signature Error",
         "We are having issues with your Signature.  Please reload and try again, if issues continue, contact us at hello@pavoinsure.com"
       );

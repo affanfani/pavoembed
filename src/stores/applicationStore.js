@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/stores/authStore";
-import { useToastStore } from "@/stores/toastStore";
+import { useAlertStore } from "@/stores/alertStore";
 import axios from "axios";
 
 export const useApplicationStore = defineStore("application", {
@@ -49,8 +49,8 @@ export const useApplicationStore = defineStore("application", {
         })
         .catch((e) => {
           console.log("Error", e);
-          const toastStore = useToastStore();
-          toastStore.showToastNotification(
+          const alertStore = useAlertStore();
+          alertStore.showAlertNotification(
             "Error",
             e.response.data.detail
           );
@@ -84,8 +84,8 @@ export const useApplicationStore = defineStore("application", {
         )
         .then((res) => {
           if (res.status === 200) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "Quotes Sent",
               "The quotes for this application have been sent to the Insured!"
             );
@@ -119,8 +119,8 @@ export const useApplicationStore = defineStore("application", {
         )
         .then((res) => {
           if (res.status === 200) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "Quote Accepted",
               "Please choose the one of the following options to send the finance agreement to your insured."
             );
@@ -182,8 +182,8 @@ export const useApplicationStore = defineStore("application", {
     async checkSessionAndErrors(e) {
       // Catch Unauthorized and sign out user
       if (e.response && e.response.status && e.response.status === 401) {
-        const toastStore = useToastStore();
-        toastStore.showToastNotification(
+        const alertStore = useAlertStore();
+        alertStore.showAlertNotification(
           "Session Expired",
           "Your session has expired. Please sign in again."
         );

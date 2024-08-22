@@ -5,7 +5,7 @@ import { computed } from "vue";
 import MainLoading from "@/components/Loaders/MainLoading.vue";
 import TopNavbar from "@/components/TopNavbar.vue";
 import IdleTimer from "@/components/IdleTimer.vue";
-import ToastNotifications from "./components/ToastNotifications.vue";
+import AlertNotifications from "./components/AlertNotifications.vue";
 
 // Loading Stores
 // const authStore = useAuthStore();
@@ -16,7 +16,7 @@ import ToastNotifications from "./components/ToastNotifications.vue";
 
 <template>
   <!-- <MainLoading v-if="authIsLoading" /> -->
-  <ToastNotifications />
+  <AlertNotifications />
   <IdleTimer />
   <TopNavbar />
   <RouterView />

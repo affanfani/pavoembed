@@ -1,12 +1,12 @@
 <script setup>
 import { computed, watch } from "vue";
 import { useAuthStore } from "@/stores/authStore";
-import { useToastStore } from "@/stores/toastStore";
+import { useAlertStore } from "@/stores/alertStore";
 import { useIdle, useTimestamp } from "@vueuse/core";
 
 // Loading Stores
 const authStore = useAuthStore();
-const toastStore = useToastStore();
+const alertStore = useAlertStore();
 
 // time in min to loggout
 const sessionTimeOut = 480; //Minutes // 8 hours
@@ -36,7 +36,7 @@ const authToken = computed(() => authStore.getAuthToken);
 watch(idle, (idleValue) => {
   if (idleValue && authToken.value !== null) {
     // Show session timeout alert
-    toastStore.showToastNotification(
+    alertStore.showAlertNotification(
       "Session Expired",
       "Your session has expired. Please sign in again."
     );

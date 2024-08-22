@@ -1,6 +1,6 @@
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/stores/authStore";
-import { useToastStore } from "@/stores/toastStore";
+import { useAlertStore } from "@/stores/alertStore";
 import axios from "axios";
 
 export const useUserStore = defineStore("user", {
@@ -47,8 +47,8 @@ export const useUserStore = defineStore("user", {
         .catch((e) => {
           // Catch Unauthorized and sign out user
           if (e.response && e.response.status && e.response.status === 401) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "Session Expired",
               "Your session has expired. Please sign in again."
             );
@@ -83,8 +83,8 @@ export const useUserStore = defineStore("user", {
         // if response is 200 ok
         .then((res) => {
           if (res.status === 200) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "User Created",
               "New user has been created successfully!"
             );
@@ -94,8 +94,8 @@ export const useUserStore = defineStore("user", {
         .catch((e) => {
           // Catch Unauthorized and sign out user
           if (e.response && e.response.status && e.response.status === 401) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "Session Expired",
               "Your session has expired. Please sign in again."
             );
@@ -130,8 +130,8 @@ export const useUserStore = defineStore("user", {
         // if response is 200 ok
         .then((res) => {
           if (res.status === 200) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "User Updated",
               "User has been updated successfully!"
             );
@@ -142,8 +142,8 @@ export const useUserStore = defineStore("user", {
         .catch((e) => {
           // Catch Unauthorized and sign out user
           if (e.response && e.response.status && e.response.status === 401) {
-            const toastStore = useToastStore();
-            toastStore.showToastNotification(
+            const alertStore = useAlertStore();
+            alertStore.showAlertNotification(
               "Session Expired",
               "Your session has expired. Please sign in again."
             );
