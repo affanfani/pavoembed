@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, reactive, watch } from "vue";
+import { computed, ref, reactive, watch, onMounted } from "vue";
 import { Form, Field, ErrorMessage } from "vee-validate";
 import { formatCurrency } from "@/utils/format";
 import { useApplicationStore } from "@/stores/applicationStore";
@@ -27,6 +27,8 @@ const signaturesFormRef = ref(null);
 const quoteSend = ref(false);
 const selectedQuote = ref("");
 const emailQuotesSelected = ref(false);
+const imageHeight = ref('75px');
+const titleHeight = ref('75px');
 
 // validation and Form scheme
 const validationSchema = yup.object({
@@ -95,12 +97,12 @@ const imageStyle = (providerShortName) => {
   if (providerShortName == "stetson") {
     return {
       maxWidth: "80%",
-      maxHeight: "75px",
+      maxHeight: imageHeight.value,
     }
   }
   return {
     maxWidth: "50%",
-    maxHeight: "75px",
+    maxHeight: imageHeight.value,
   };
 };
 
@@ -177,6 +179,25 @@ const handleSendQuotes = async (formData) => {
   );
   emailQuotesSelected.value = false;
 };
+
+const adjustLayout = () => {
+  const viewportHeight = window.innerHeight;
+  const pageHeight = document.documentElement.scrollHeight;
+
+  if (pageHeight > viewportHeight) {
+    imageHeight.value = '35px';
+    titleHeight.value = '35px'; 
+  } else {
+    imageHeight.value = '75px'; 
+    titleHeight.value = '75px';
+  }
+};
+
+
+onMounted(() => {
+  adjustLayout();
+  window.addEventListener('resize', adjustLayout);
+});
 </script>
 
 <template>
@@ -236,13 +257,13 @@ const handleSendQuotes = async (formData) => {
                 </div>
               </div>
               <div class="card-body">
-                <h5 class="card-title" style="height: 75px">
+                <h6 class="card-title" :style="{ height: titleHeight }">
                   <img
                     :src="getImageUrl(quote.providerShortName)"
                     alt="Provider Image"
                     :style="imageStyle(quote.providerShortName)"
                   />
-                </h5>
+                </h6>
 
                 <ul class="list-unstyled mt-3">
                   <li>
@@ -355,5 +376,20 @@ const handleSendQuotes = async (formData) => {
 .alert.alert-warning {
   max-width: 480px;
   margin: auto;
+}
+@media (max-width: 992px) {
+  .row > * {
+    width: 51%;
+  }
+}
+@media (max-width: 767px) {
+  .row > * {
+    width: 80%;
+  }
+}
+@media (max-width: 358px) {
+  .row > * {
+    width: 100%;
+  }
 }
 </style>
